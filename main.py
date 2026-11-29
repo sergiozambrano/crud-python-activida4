@@ -1,5 +1,8 @@
 """Punto de entrada del CRUD de productos."""
 
+import sqlite3
+
+from crud import crear_producto
 from database import crear_tabla
 
 
@@ -36,14 +39,29 @@ def pedir_int_positivo(mensaje):
         print("Debe ingresar un número entero mayor que cero.")
 
 
+def opcion_insertar():
+    print("\n--- Insertar producto ---")
+    nombre = pedir_texto("Nombre: ")
+    precio = pedir_float_positivo("Precio: ")
+    cantidad = pedir_int_positivo("Cantidad: ")
+    try:
+        nuevo_id = crear_producto(nombre, precio, cantidad)
+        print(f"Producto registrado correctamente con id {nuevo_id}.")
+    except (ValueError, sqlite3.Error) as error:
+        print(f"Error al registrar el producto: {error}")
+
+
 def mostrar_menu():
     print("\n===== CRUD DE PRODUCTOS =====")
+    print("1. Insertar producto")
     print("0. Salir")
 
 
 def main():
     crear_tabla()
-    opciones = {}
+    opciones = {
+        "1": opcion_insertar,
+    }
 
     while True:
         mostrar_menu()
