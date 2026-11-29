@@ -7,6 +7,7 @@ from crud import (
     crear_producto,
     obtener_producto,
     listar_productos,
+    eliminar_producto,
 )
 from database import crear_tabla
 
@@ -101,12 +102,46 @@ def opcion_listar():
     print("-" * 65)
 
 
+def opcion_eliminar():
+    print("\n--- Eliminar producto ---")
+
+    id_producto = pedir_int_positivo(
+        "Ingrese el ID del producto que desea eliminar: "
+    )
+
+    producto = obtener_producto(id_producto)
+
+    if producto is None:
+        print(f"No existe un producto con ID {id_producto}.")
+        return
+
+    _, nombre, precio, cantidad = producto
+
+    print(f"Producto: {nombre}")
+    print(f"Precio: {precio}")
+    print(f"Cantidad: {cantidad}")
+
+    confirmacion = input(
+        "¿Está seguro de eliminar este producto? (s/n): "
+    ).strip().lower()
+
+    if confirmacion == "s":
+        if eliminar_producto(id_producto):
+            print("Producto eliminado correctamente.")
+        else:
+            print("No fue posible eliminar el producto.")
+    else:
+        print("Eliminación cancelada.")
+
+
+
 
 def mostrar_menu():
     print("\n===== CRUD DE PRODUCTOS =====")
     print("1. Insertar producto")
     print("2. Actualizar producto")
     print("3. Listar productos")
+    print("4. Eliminar producto")
     print("0. Salir")
 
 
@@ -116,6 +151,7 @@ def main():
     "1": opcion_insertar,
     "2": opcion_actualizar,
     "3": opcion_listar,
+    "4": opcion_eliminar,
 }
 
     while True:
