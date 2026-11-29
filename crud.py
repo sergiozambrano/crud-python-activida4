@@ -16,10 +16,10 @@ def obtener_producto(id_producto):
         conexion.close()
 
 
-def crear_producto(nombre, precio, cantidad):
-    """Inserta un nuevo producto y devuelve su id.
+def validar_datos(nombre, precio, cantidad):
+    """Valida los datos de un producto y devuelve el nombre sin espacios.
 
-    Lanza ValueError si los datos no son válidos.
+    Lanza ValueError si algún dato no es válido.
     """
     nombre = (nombre or "").strip()
     if not nombre:
@@ -28,6 +28,15 @@ def crear_producto(nombre, precio, cantidad):
         raise ValueError("El precio debe ser un número positivo.")
     if cantidad <= 0:
         raise ValueError("La cantidad debe ser un número positivo.")
+    return nombre
+
+
+def crear_producto(nombre, precio, cantidad):
+    """Inserta un nuevo producto y devuelve su id.
+
+    Lanza ValueError si los datos no son válidos.
+    """
+    nombre = validar_datos(nombre, precio, cantidad)
 
     conexion = conectar()
     try:
@@ -37,5 +46,27 @@ def crear_producto(nombre, precio, cantidad):
         )
         conexion.commit()
         return cursor.lastrowid
+    finally:
+        conexion.close()
+
+
+def actualizar_producto(id_producto, nombre, precio, cantidad):
+    """Actualiza un producto existente.
+
+    Devuelve True si se actualizó y False si el id no existe.
+    Lanza ValueError si los datos no son válidos.
+    """
+    nombre = validar_datos(nombre, precio, cantidad)
+    if obtener_producto(id_producto) is None:
+        return False
+
+    conexion = conectar()
+    try:
+        conexion.execute(
+            "UPDATE productos SET nombre = ?, precio = ?, cantidad = ? WHERE id = ?",
+            (nombre, precio, cantidad, id_producto),
+        )
+        conexion.commit()
+        return True
     finally:
         conexion.close()

@@ -27,6 +27,6 @@ La primera vez se crea el archivo `productos.db` con la tabla `productos`.
 
 - [x] Estructura del proyecto y conexión a la base de datos
 - [x] Insertar productos
-- [ ] Actualizar productos
+- [x] Actualizar productos
 - [ ] Eliminar productos
 - [ ] Listar productos

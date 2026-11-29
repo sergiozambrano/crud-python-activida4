@@ -2,7 +2,7 @@
 
 import sqlite3
 
-from crud import crear_producto
+from crud import actualizar_producto, crear_producto, obtener_producto
 from database import crear_tabla
 
 
@@ -51,9 +51,32 @@ def opcion_insertar():
         print(f"Error al registrar el producto: {error}")
 
 
+def opcion_actualizar():
+    print("\n--- Actualizar producto ---")
+    id_producto = pedir_int_positivo("Id del producto a actualizar: ")
+    producto = obtener_producto(id_producto)
+    if producto is None:
+        print(f"No existe un producto con id {id_producto}.")
+        return
+
+    _, nombre, precio, cantidad = producto
+    print(f"Datos actuales -> Nombre: {nombre} | Precio: {precio} | Cantidad: {cantidad}")
+    nuevo_nombre = pedir_texto("Nuevo nombre: ")
+    nuevo_precio = pedir_float_positivo("Nuevo precio: ")
+    nueva_cantidad = pedir_int_positivo("Nueva cantidad: ")
+    try:
+        if actualizar_producto(id_producto, nuevo_nombre, nuevo_precio, nueva_cantidad):
+            print("Producto actualizado correctamente.")
+        else:
+            print(f"No existe un producto con id {id_producto}.")
+    except (ValueError, sqlite3.Error) as error:
+        print(f"Error al actualizar el producto: {error}")
+
+
 def mostrar_menu():
     print("\n===== CRUD DE PRODUCTOS =====")
     print("1. Insertar producto")
+    print("2. Actualizar producto")
     print("0. Salir")
 
 
@@ -61,6 +84,7 @@ def main():
     crear_tabla()
     opciones = {
         "1": opcion_insertar,
+        "2": opcion_actualizar,
     }
 
     while True:
