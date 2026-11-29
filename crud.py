@@ -84,3 +84,19 @@ def actualizar_producto(id_producto, nombre, precio, cantidad):
         return True
     finally:
         conexion.close()
+
+def eliminar_producto(id_producto):
+    """Elimina un producto por su identificador.
+
+    Devuelve True si se eliminó y False si no existe.
+    """
+    conexion = conectar()
+    try:
+        cursor = conexion.execute(
+            "DELETE FROM productos WHERE id = ?",
+            (id_producto,),
+        )
+        conexion.commit()
+        return cursor.rowcount > 0
+    finally:
+        conexion.close()
