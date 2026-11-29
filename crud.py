@@ -16,6 +16,20 @@ def obtener_producto(id_producto):
         conexion.close()
 
 
+
+def listar_productos():
+    """Devuelve todos los productos registrados en la base de datos."""
+    conexion = conectar()
+    try:
+        cursor = conexion.execute(
+            "SELECT id, nombre, precio, cantidad FROM productos ORDER BY id"
+        )
+        return cursor.fetchall()
+    finally:
+        conexion.close()
+
+
+
 def validar_datos(nombre, precio, cantidad):
     """Valida los datos de un producto y devuelve el nombre sin espacios.
 

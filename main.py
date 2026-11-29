@@ -2,7 +2,12 @@
 
 import sqlite3
 
-from crud import actualizar_producto, crear_producto, obtener_producto
+from crud import (
+    actualizar_producto,
+    crear_producto,
+    obtener_producto,
+    listar_productos,
+)
 from database import crear_tabla
 
 
@@ -73,19 +78,45 @@ def opcion_actualizar():
         print(f"Error al actualizar el producto: {error}")
 
 
+def opcion_listar():
+    print("\n--- Listado de productos ---")
+
+    productos = listar_productos()
+
+    if not productos:
+        print("No hay productos registrados.")
+        return
+
+    print("-" * 65)
+    print(f"{'ID':<8}{'NOMBRE':<25}{'PRECIO':<15}{'CANTIDAD':<10}")
+    print("-" * 65)
+
+    for producto in productos:
+        id_producto, nombre, precio, cantidad = producto
+        print(
+            f"{id_producto:<8}{nombre:<25}"
+            f"{precio:<15.2f}{cantidad:<10}"
+        )
+
+    print("-" * 65)
+
+
+
 def mostrar_menu():
     print("\n===== CRUD DE PRODUCTOS =====")
     print("1. Insertar producto")
     print("2. Actualizar producto")
+    print("3. Listar productos")
     print("0. Salir")
 
 
 def main():
     crear_tabla()
     opciones = {
-        "1": opcion_insertar,
-        "2": opcion_actualizar,
-    }
+    "1": opcion_insertar,
+    "2": opcion_actualizar,
+    "3": opcion_listar,
+}
 
     while True:
         mostrar_menu()
@@ -102,3 +133,27 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def opcion_listar():
+    print("\n--- Listado de productos ---")
+
+    productos = listar_productos()
+
+    if not productos:
+        print("No hay productos registrados.")
+        return
+
+    print("-" * 65)
+    print(f"{'ID':<8}{'NOMBRE':<25}{'PRECIO':<15}{'CANTIDAD':<10}")
+    print("-" * 65)
+
+    for producto in productos:
+        id_producto, nombre, precio, cantidad = producto
+        print(
+            f"{id_producto:<8}{nombre:<25}"
+            f"{precio:<15.2f}{cantidad:<10}"
+        )
+
+    print("-" * 65)
+
