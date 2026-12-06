@@ -1,6 +1,6 @@
 """Punto de entrada del CRUD de productos."""
 
-import sqlite3
+import psycopg
 
 from crud import (
     actualizar_producto,
@@ -53,7 +53,7 @@ def opcion_insertar():
     try:
         nuevo_id = crear_producto(nombre, precio, cantidad)
         print(f"Producto registrado correctamente con id {nuevo_id}.")
-    except (ValueError, sqlite3.Error) as error:
+    except (ValueError, psycopg.Error) as error:
         print(f"Error al registrar el producto: {error}")
 
 
@@ -75,7 +75,7 @@ def opcion_actualizar():
             print("Producto actualizado correctamente.")
         else:
             print(f"No existe un producto con id {id_producto}.")
-    except (ValueError, sqlite3.Error) as error:
+    except (ValueError, psycopg.Error) as error:
         print(f"Error al actualizar el producto: {error}")
 
 
@@ -134,8 +134,6 @@ def opcion_eliminar():
         print("Eliminación cancelada.")
 
 
-
-
 def mostrar_menu():
     print("\n===== CRUD DE PRODUCTOS =====")
     print("1. Insertar producto")
@@ -148,11 +146,11 @@ def mostrar_menu():
 def main():
     crear_tabla()
     opciones = {
-    "1": opcion_insertar,
-    "2": opcion_actualizar,
-    "3": opcion_listar,
-    "4": opcion_eliminar,
-}
+        "1": opcion_insertar,
+        "2": opcion_actualizar,
+        "3": opcion_listar,
+        "4": opcion_eliminar,
+    }
 
     while True:
         mostrar_menu()
@@ -169,27 +167,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-def opcion_listar():
-    print("\n--- Listado de productos ---")
-
-    productos = listar_productos()
-
-    if not productos:
-        print("No hay productos registrados.")
-        return
-
-    print("-" * 65)
-    print(f"{'ID':<8}{'NOMBRE':<25}{'PRECIO':<15}{'CANTIDAD':<10}")
-    print("-" * 65)
-
-    for producto in productos:
-        id_producto, nombre, precio, cantidad = producto
-        print(
-            f"{id_producto:<8}{nombre:<25}"
-            f"{precio:<15.2f}{cantidad:<10}"
-        )
-
-    print("-" * 65)
-
