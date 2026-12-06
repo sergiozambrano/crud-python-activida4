@@ -8,13 +8,12 @@ def obtener_producto(id_producto):
     conexion = conectar()
     try:
         cursor = conexion.execute(
-            "SELECT id, nombre, precio, cantidad FROM productos WHERE id = ?",
+            "SELECT id, nombre, precio, cantidad FROM productos WHERE id = %s",
             (id_producto,),
         )
         return cursor.fetchone()
     finally:
         conexion.close()
-
 
 
 def listar_productos():
@@ -27,7 +26,6 @@ def listar_productos():
         return cursor.fetchall()
     finally:
         conexion.close()
-
 
 
 def validar_datos(nombre, precio, cantidad):
@@ -55,11 +53,12 @@ def crear_producto(nombre, precio, cantidad):
     conexion = conectar()
     try:
         cursor = conexion.execute(
-            "INSERT INTO productos (nombre, precio, cantidad) VALUES (?, ?, ?)",
+            "INSERT INTO productos (nombre, precio, cantidad) VALUES (%s, %s, %s) RETURNING id",
             (nombre, precio, cantidad),
         )
+        nuevo_id = cursor.fetchone()[0]
         conexion.commit()
-        return cursor.lastrowid
+        return nuevo_id
     finally:
         conexion.close()
 
@@ -77,13 +76,14 @@ def actualizar_producto(id_producto, nombre, precio, cantidad):
     conexion = conectar()
     try:
         conexion.execute(
-            "UPDATE productos SET nombre = ?, precio = ?, cantidad = ? WHERE id = ?",
+            "UPDATE productos SET nombre = %s, precio = %s, cantidad = %s WHERE id = %s",
             (nombre, precio, cantidad, id_producto),
         )
         conexion.commit()
         return True
     finally:
         conexion.close()
+
 
 def eliminar_producto(id_producto):
     """Elimina un producto por su identificador.
@@ -93,7 +93,7 @@ def eliminar_producto(id_producto):
     conexion = conectar()
     try:
         cursor = conexion.execute(
-            "DELETE FROM productos WHERE id = ?",
+            "DELETE FROM productos WHERE id = %s",
             (id_producto,),
         )
         conexion.commit()
